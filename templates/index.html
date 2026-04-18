@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Intelligence Dashboard</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --accent: #0EA5E9;
+            --accent-hover: #38BDF8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--text-muted);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #0EA5E9, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            border-bottom: 1px solid var(--text-muted);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h3 {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Large card modifier for full width */
+        .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: var(--card-bg);
+            margin-top: 4rem;
+        }
+
+        .upload-section {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .upload-section form {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px dashed var(--text-muted);
+        }
+
+        .upload-section input[type="file"] {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .upload-section button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .upload-section button:hover {
+            background: var(--accent-hover);
+        }
+
+        .status-messages {
+            margin-top: 1rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .alert {
+            padding: 0.8rem;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* KPI Cards Styling */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .kpi-card:hover { transform: scale(1.05); }
+
+        .kpi-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .positive { color: #10B981; }
+        .negative { color: #EF4444; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .pulse { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Competitive Intelligence & Sales Analytics</h1>
+        <p>Interactive web view of generated data and visualizations. Period: <strong>{{ summary.period }}</strong></p>
+        
+        <div class="upload-section">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" id="file" accept=".csv, .xlsx, .xls, .xlsm, .xlsb" required>
+                <button type="submit">Process Dataset (CSV or Excel)</button>
+            </form>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; opacity: 0.7;">
+                Smart mapping enabled—Your data, your insights.
+            </p>
+            <div class="status-messages">
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert pulse">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-label">TOTAL REVENUE</span>
+                <span class="kpi-value">{{ summary.revenue }}</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">GROSS MARGIN</span>
+                <span class="kpi-value">{{ summary.margin }}</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">MOM GROWTH</span>
+                <span class="kpi-value {{ 'positive' if summary.growth.startswith('-') == False else 'negative' }}">
+                    {{ summary.growth }}
+                </span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Financial Performance</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <img src="/charts/revenue_trend.png" alt="Revenue Trend & Forecast">
+            </div>
+            <div class="card">
+                <img src="/charts/yoy_growth.png" alt="Year-over-Year Growth">
+            </div>
+        </div>
+
+        <h2 class="section-title">Regional & Product Insights</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <img src="/charts/regional_share.png" alt="Regional Revenue Performance">
+            </div>
+            <div class="card">
+                <img src="/charts/product_matrix.png" alt="Product Performance Matrix">
+            </div>
+            <div class="card full-width" style="align-items: center;">
+                <img src="/charts/product_mix.png" alt="Product Revenue Mix" style="max-width: 500px;">
+            </div>
+        </div>
+
+        <h2 class="section-title">Competitive & Market Analysis</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <img src="/charts/market_share.png" alt="Market Share Trend">
+            </div>
+            <div class="card">
+                <img src="/charts/competitor_radar.png" alt="Competitor Benchmarks">
+            </div>
+            <div class="card">
+                <img src="/charts/tam_sam_som.png" alt="TAM/SAM/SOM Market Sizing">
+            </div>
+            <div class="card">
+                <img src="/charts/market_growth.png" alt="Market Addressable Growth">
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Competitive Intelligence & Sales Performance Analytics Platform. Generated locally via Python.
+    </footer>
+
+</body>
+</html>

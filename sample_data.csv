@@ -1,0 +1,13 @@
+period,company,product,region,revenue,units_sold,avg_price,cost_of_goods,gross_margin
+2025-01,MyTech Corp,Innovator X,North America,500000,1000,500,150000,0.7
+2025-01,MyTech Corp,Standard Y,North America,300000,1500,200,90000,0.7
+2025-01,Competitor A,Innovator X,North America,450000,950,473.68,135000,0.7
+2025-01,Competitor B,Standard Y,North America,280000,1400,200,84000,0.7
+2025-01,MyTech Corp,Innovator X,EMEA,400000,800,500,120000,0.7
+2025-01,MyTech Corp,Standard Y,EMEA,250000,1250,200,75000,0.7
+2025-02,MyTech Corp,Innovator X,North America,550000,1100,500,165000,0.7
+2025-02,MyTech Corp,Standard Y,North America,320000,1600,200,96000,0.7
+2025-02,Competitor A,Innovator X,North America,480000,1010,475.25,144000,0.7
+2025-02,Competitor B,Standard Y,North America,300000,1500,200,90000,0.7
+2025-03,MyTech Corp,Innovator X,North America,600000,1200,500,180000,0.7
+2025-03,MyTech Corp,Standard Y,North America,350000,1750,200,105000,0.7
